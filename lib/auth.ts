@@ -34,7 +34,7 @@ export async function checkAuth(): Promise<Admin | null> {
       return null;
     }
 
-    const data = await response.json();
+    const data = (await response.json()) as { admin: { email: string } };
     return {
       id: 'admin',
       email: data.admin.email,
@@ -79,7 +79,7 @@ export async function login(email: string, password: string): Promise<{ admin: A
 
     if (!response.ok) return null;
 
-    const data = await response.json();
+    const data = (await response.json()) as { admin: { email: string }; token: string };
     localStorage.setItem('admin_token', data.token);
 
     return {
