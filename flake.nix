@@ -1,7 +1,7 @@
 {
   description = "Facile Studio marcel-backoffice";
 
-  inputs.studio.url = "git+https://forge.facile.studio/FacileStudio/studio.nix?ref=refs/tags/v0.9.0";
+  inputs.studio.url = "git+https://forge.facile.studio/FacileStudio/studio.nix?ref=refs/tags/v0.10.0";
 
   outputs =
     { studio, ... }:
@@ -21,17 +21,8 @@
         name = "marcel-backoffice";
         port = 3000;
       };
-      filetConfig.ignore = [
-        ".git"
-        "result"
-        "result-*"
-        ".env"
-        ".direnv"
-        "node_modules"
-        "build"
+      filetConfig.extraIgnore = [
         ".next"
-        "dist"
-        ".lighthouseci"
       ];
     };
 }
