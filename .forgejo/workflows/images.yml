@@ -45,3 +45,15 @@ jobs:
           REGISTRY_USER: ${{ secrets.FORGE_REGISTRY_USER }}
           REGISTRY_TOKEN: ${{ secrets.FORGE_REGISTRY_TOKEN }}
         run: nix run .#image-push
+      - name: Trigger deploy
+        if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && secrets.DEPLOY_SSH_KEY != ''
+        continue-on-error: true
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          umask 077
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "deploy@${DEPLOY_HOST:-ruche.facile.studio}"
+          rm -f ~/.ssh/deploy_key
